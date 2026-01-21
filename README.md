@@ -1,9 +1,9 @@
-# ETA-Fabrik Simulation: OPC UA Energy Optimizer
+# OPC UA Energy Optimizer
 
-A Python-based **OPC UA Energy Optimizer** designed to simulate and optimize energy-flexible production environments. Developed as a technical proof-of-concept for the SynErgie research context at **ETA-Fabrik (TU Darmstadt)**.
+A Python-based simulation to manage industrial energy loads using OPC UA. Built as a technical proof-of-concept for the HiWi application at **ETA-Fabrik**.
 
 ##  Project Overview
-This project simulates a closed-loop cyber-physical system consisting of two industrial machines (Cleaning & Milling). It demonstrates **Dynamic Load Management** by monitoring grid constraints and shedding non-critical loads in real-time.
+This project connects a **Server** (simulating two machines) and a **Client** (the energy manager) to demonstrate **Load Shedding**. It automatically cuts power to non-critical machines when the grid limit (13.8 kW) is exceeded.
 
 ##  Engineering Challenges & Solutions
 During development, several critical control theory and implementation challenges were encountered and solved:
@@ -34,3 +34,26 @@ During development, several critical control theory and implementation challenge
 3.  **Decision Engine:**
     * *IF* `Total > 13.8 kW` *AND* `Machine_X != Necessary` -> **SHUTDOWN**.
     * *IF* `Total > 13.8 kW` *AND* `All Machines == Necessary` -> **REPORT CRITICAL STATE & WAIT**.
+
+##  How to Run
+To test the simulation locally:
+
+### 1. Prerequisites
+Ensure you have Python 3.10+ installed.
+```bash
+  pip install asyncua
+```
+
+### 2. Start the Digital Twin (Server)
+Open the first terminal. This simulates the physics and sensors.
+```bash
+  python server.py
+```
+*You will see the motor inertia simulation and sensor readings starting.*
+
+### 3. Start the Optimizer (Client)
+Open a second terminal. This runs the control logic.
+```bash
+  python client.py
+```
+*Watch the output as the Client detects high loads and intelligently sheds power based on machine necessity.*
